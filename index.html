@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Development Practicals | Tejash Snehee</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #f4f7fb;
+      color: #1e293b;
+      padding: 40px 20px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, #0f172a, #1d4ed8);
+      color: #fff;
+      padding: 36px 32px;
+      border-radius: 16px;
+      margin-bottom: 30px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+    }
+    header h1 { font-size: 2rem; margin-bottom: 8px; }
+    header p { color: #dbeafe; font-size: 0.98rem; line-height: 1.6; }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .pill {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #fff;
+      padding: 24px;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(29, 78, 216, 0.12);
+    }
+    .unit { font-size: 0.8rem; font-weight: 700; color: #2563eb; text-transform: uppercase; letter-spacing: 0.5px; }
+    .card h2 { font-size: 1.2rem; margin: 8px 0 6px; color: #0f172a; }
+    .card p { font-size: 0.92rem; color: #64748b; line-height: 1.5; margin-bottom: 18px; }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      background: #2563eb;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: center;
+    }
+    .btn:hover { background: #1d4ed8; }
+    footer {
+      text-align: center;
+      margin-top: 34px;
+      font-size: 0.86rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Web Development Practicals (Set B)</h1>
+      <p>Rungta International Skills University, Bhilai<br>
+      Course: Web Development (HTML, CSS, and JavaScript) • Code: RU-100-01-00002-V2</p>
+      <div class="meta">
+        <span class="pill">Student: Tejash Snehee</span>
+        <span class="pill">ERP: RU-26-01816</span>
+        <span class="pill">Section: 1C</span>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div>
+          <div class="unit">Practical 1 • Unit 1</div>
+          <h2>Travel Information Webpage</h2>
+          <p>Santorini, Greece — HTML5 structure, formatting tags, bullet list, and hero layout.</p>
+        </div>
+        <a class="btn" href="practical1-travel/index.html">Open Practical 1</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="unit">Practical 2 • Unit 2</div>
+          <h2>Online Event Registration</h2>
+          <p>TechUtsav 2027 — HTML5 form validation, live countdown, and instant entry pass.</p>
+        </div>
+        <a class="btn" href="practical2-registration/index.html">Open Practical 2</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="unit">Practical 3 • Unit 3</div>
+          <h2>Responsive Course Page</h2>
+          <p>RISU School of CSE — External CSS Grid layout, hover effects, and mobile queries.</p>
+        </div>
+        <a class="btn" href="practical3-courses/index.html">Open Practical 3</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="unit">Practical 4 • Unit 4</div>
+          <h2>Interactive Calculator</h2>
+          <p>JavaScript calculator with functions, division-by-zero check, and live history.</p>
+        </div>
+        <a class="btn" href="practical4-calculator/index.html">Open Practical 4</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="unit">Practical 5 • Unit 5</div>
+          <h2>College Event Website</h2>
+          <p>TechFest 2027 — Organized multi-folder website hosted live on GitHub Pages.</p>
+        </div>
+        <a class="btn" href="practical5-event-website/index.html">Open Practical 5</a>
+      </div>
+    </div>
+
+    <footer>
+      Submitted by Tejash Snehee (RU-26-01816) • B.Tech CSE, 1st Semester
+    </footer>
+  </div>
+</body>
+</html>
