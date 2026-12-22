@@ -1,1 +1,156 @@
-.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Calculator | Practical 4</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-shell">
+        <main class="calc-panel">
+            <div class="top-row">
+                <span class="tag">Unit 4 • JavaScript</span>
+                <a href="../index.html" class="back-link">← All Practicals</a>
+            </div>
+
+            <h1>Interactive Calculator</h1>
+            <p class="sub">Enter two numbers and pick an operation below.</p>
+
+            <div class="display-box">
+                <span class="expr" id="expressionText">Ready to calculate</span>
+                <div class="display" id="resultDisplay">0</div>
+            </div>
+
+            <div class="inputs">
+                <div>
+                    <label for="num1">First Number</label>
+                    <input type="number" id="num1" placeholder="e.g. 25" step="any">
+                </div>
+                <div>
+                    <label for="num2">Second Number</label>
+                    <input type="number" id="num2" placeholder="e.g. 5" step="any">
+                </div>
+            </div>
+
+            <div class="btn-grid">
+                <button id="addBtn" class="op-btn add">+ <span>Add</span></button>
+                <button id="subBtn" class="op-btn sub">− <span>Sub</span></button>
+                <button id="mulBtn" class="op-btn mul">× <span>Mul</span></button>
+                <button id="divBtn" class="op-btn div">÷ <span>Div</span></button>
+            </div>
+
+            <button id="clearBtn" class="clear-btn">Clear Calculator</button>
+        </main>
+
+        <aside class="history-panel">
+            <div class="history-head">
+                <h3>Calculation History</h3>
+                <button id="clearHistoryBtn" class="mini-clear">Clear</button>
+            </div>
+            <ul id="historyList">
+                <li class="empty">Your recent calculations will appear here.</li>
+            </ul>
+        </aside>
+    </div>
+
+    <script>
+        const num1Input = document.getElementById("num1");
+        const num2Input = document.getElementById("num2");
+        const resultDisplay = document.getElementById("resultDisplay");
+        const expressionText = document.getElementById("expressionText");
+        const historyList = document.getElementById("historyList");
+
+        // Separate functions for each calculation
+        function add(a, b) {
+            return a + b;
+        }
+
+        function subtract(a, b) {
+            return a - b;
+        }
+
+        function multiply(a, b) {
+            return a * b;
+        }
+
+        function divide(a, b) {
+            if (b === 0) {
+                return null;
+            }
+            return a / b;
+        }
+
+        function getNumbers() {
+            const a = parseFloat(num1Input.value);
+            const b = parseFloat(num2Input.value);
+            if (isNaN(a) || isNaN(b)) {
+                resultDisplay.textContent = "Error";
+                resultDisplay.classList.add("error");
+                expressionText.textContent = "Please enter both numbers first.";
+                return null;
+            }
+            return { a, b };
+        }
+
+        function showResult(value, expr) {
+            resultDisplay.classList.remove("error");
+            const formatted = Number.isInteger(value) ? value : parseFloat(value.toFixed(4));
+            resultDisplay.textContent = formatted;
+            expressionText.textContent = expr + " =";
+
+            const emptyItem = historyList.querySelector(".empty");
+            if (emptyItem) emptyItem.remove();
+
+            const li = document.createElement("li");
+            li.innerHTML = "<span>" + expr + "</span><b>" + formatted + "</b>";
+            historyList.prepend(li);
+            if (historyList.children.length > 6) {
+                historyList.removeChild(historyList.lastChild);
+            }
+        }
+
+        document.getElementById("addBtn").addEventListener("click", function () {
+            const n = getNumbers();
+            if (n) showResult(add(n.a, n.b), n.a + " + " + n.b);
+        });
+
+        document.getElementById("subBtn").addEventListener("click", function () {
+            const n = getNumbers();
+            if (n) showResult(subtract(n.a, n.b), n.a + " - " + n.b);
+        });
+
+        document.getElementById("mulBtn").addEventListener("click", function () {
+            const n = getNumbers();
+            if (n) showResult(multiply(n.a, n.b), n.a + " × " + n.b);
+        });
+
+        document.getElementById("divBtn").addEventListener("click", function () {
+            const n = getNumbers();
+            if (!n) return;
+            const ans = divide(n.a, n.b);
+            if (ans === null) {
+                resultDisplay.textContent = "Cannot ÷ 0";
+                resultDisplay.classList.add("error");
+                expressionText.textContent = "Division by zero is not allowed.";
+            } else {
+                showResult(ans, n.a + " ÷ " + n.b);
+            }
+        });
+
+        document.getElementById("clearBtn").addEventListener("click", function () {
+            num1Input.value = "";
+            num2Input.value = "";
+            resultDisplay.textContent = "0";
+            resultDisplay.classList.remove("error");
+            expressionText.textContent = "Ready to calculate";
+        });
+
+        document.getElementById("clearHistoryBtn").addEventListener("click", function () {
+            historyList.innerHTML = '<li class="empty">Your recent calculations will appear here.</li>';
+        });
+    </script>
+
+</body>
+</html>
