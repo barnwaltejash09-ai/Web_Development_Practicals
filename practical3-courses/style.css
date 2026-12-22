@@ -1,0 +1,10 @@
+.hero {
+    text-align: center;
+    padding: 78px 20px 64px;
+    width: 100%;
+    background:
+        linear-gradient(180deg, rgba(9, 16, 29, 0.72), rgba(9, 16, 29, 0.96)),
+        url('campus.jpg') center/cover no-repeat;
+    border-bottom: 1px solid #1e2f4f;
+    margin-bottom: 30px;
+}
