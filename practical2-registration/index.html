@@ -1,1 +1,141 @@
-.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechUtsav 2027 | Official Registration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="wrapper">
+        <aside class="info-side">
+            <div>
+                <span class="badge">RISU Bhilai • Annual Fest</span>
+                <h1>TechUtsav <span>2027</span></h1>
+                <p class="desc">
+                    Compete in coding, quizzes, design, and stage events with students
+                    across colleges. Register now to lock your official entry pass.
+                </p>
+
+                <div class="countdown">
+                    <div class="time-box"><b id="days">00</b><small>Days</small></div>
+                    <div class="time-box"><b id="hours">00</b><small>Hrs</small></div>
+                    <div class="time-box"><b id="mins">00</b><small>Min</small></div>
+                    <div class="time-box"><b id="secs">00</b><small>Sec</small></div>
+                </div>
+
+                <div class="event-meta">
+                    <p><b>Date:</b> 15 February 2027</p>
+                    <p><b>Venue:</b> Main Auditorium, Bhilai</p>
+                    <p><b>Entry:</b> Free Student Pass</p>
+                </div>
+            </div>
+
+            <a href="../index.html" class="back-link">← Back to All Practicals</a>
+        </aside>
+
+        <main class="form-side">
+            <h2>Register Your Spot</h2>
+            <p class="form-sub">Fill in your details below to generate your digital entry pass.</p>
+
+            <form id="regForm">
+                <label class="field-label" for="fullname">Participant Name</label>
+                <input type="text" id="fullname" placeholder="Enter your full name" required>
+
+                <label class="field-label" for="email">Email Address</label>
+                <input type="email" id="email" placeholder="you@example.com" required>
+
+                <div class="row">
+                    <div>
+                        <label class="field-label" for="phone">Phone (10 digits)</label>
+                        <input type="tel" id="phone" placeholder="9876543210" pattern="[0-9]{10}" required>
+                    </div>
+                    <div>
+                        <label class="field-label" for="dob">Date of Birth</label>
+                        <input type="date" id="dob" required>
+                    </div>
+                </div>
+
+                <label class="field-label">Select Event Category</label>
+                <div class="category-grid">
+                    <label class="cat-pill">
+                        <input type="radio" name="category" value="Coding" required>
+                        <span>Coding</span>
+                    </label>
+                    <label class="cat-pill">
+                        <input type="radio" name="category" value="Tech Quiz">
+                        <span>Tech Quiz</span>
+                    </label>
+                    <label class="cat-pill">
+                        <input type="radio" name="category" value="Poster Making">
+                        <span>Poster</span>
+                    </label>
+                    <label class="cat-pill">
+                        <input type="radio" name="category" value="Cultural">
+                        <span>Cultural</span>
+                    </label>
+                </div>
+
+                <label class="terms">
+                    <input type="checkbox" id="terms" required>
+                    <span>I accept the event terms and conditions.</span>
+                </label>
+
+                <div class="btn-row">
+                    <button type="submit" class="btn-submit">Submit & Get Pass</button>
+                    <button type="reset" class="btn-reset">Reset</button>
+                </div>
+            </form>
+
+            <div id="passCard" class="pass-card">
+                <div class="pass-head">
+                    <b>TECHUTSAV 2027 • ENTRY PASS</b>
+                    <span id="passId">#TU-0000</span>
+                </div>
+                <p><b>Name:</b> <span id="passName"></span></p>
+                <p><b>Category:</b> <span id="passCat"></span> • <b>Email:</b> <span id="passEmail"></span></p>
+                <small>Show this pass at the Main Auditorium desk on 15 Feb 2027.</small>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Live countdown to 15 Feb 2027
+        const eventDate = new Date("Feb 15, 2027 09:30:00").getTime();
+
+        function updateTimer() {
+            const diff = Math.max(0, eventDate - Date.now());
+            document.getElementById("days").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+            document.getElementById("hours").textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
+            document.getElementById("mins").textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+            document.getElementById("secs").textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+        }
+        updateTimer();
+        setInterval(updateTimer, 1000);
+
+        // Digital pass generator on submit
+        const form = document.getElementById("regForm");
+        const passCard = document.getElementById("passCard");
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            const name = document.getElementById("fullname").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const cat = document.querySelector('input[name="category"]:checked').value;
+            const id = "#TU-" + Math.floor(1000 + Math.random() * 9000);
+
+            document.getElementById("passId").textContent = id;
+            document.getElementById("passName").textContent = name;
+            document.getElementById("passCat").textContent = cat;
+            document.getElementById("passEmail").textContent = email;
+            passCard.style.display = "block";
+        });
+
+        form.addEventListener("reset", function () {
+            passCard.style.display = "none";
+        });
+    </script>
+
+</body>
+</html>
